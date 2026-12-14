@@ -1,0 +1,48 @@
+stages:
+  load_data:
+    cmd: python src/load_data.py
+    deps:
+      - src/load_data.py
+    outs:
+      - data/iris.csv
+  eda:
+    cmd: python src/eda.py
+    deps:
+      - src/eda.py
+      - data/iris.csv
+    outs:
+      - reports/summary.csv
+      - reports/scatter.png
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+      - src/preprocessing.py
+      - data/iris.csv
+    outs:
+      - data/train.csv
+      - data/test.csv
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/train.csv
+    outs:
+      - models/model.joblib
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - data/test.csv
+      - models/model.joblib
+    outs:
+      - reports/confusion_matrix.png
+    metrics:
+      - reports/metrics.json:
+          cache: false
+  predict:
+    cmd: python src/predict.py
+    deps:
+      - src/predict.py
+      - models/model.joblib
+    outs:
+      - reports/prediction.txt

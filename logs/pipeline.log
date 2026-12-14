@@ -1,0 +1,21 @@
+2026-12-14 15:08:09,942 | INFO | load_data | Stage started
+2026-12-14 15:08:09,945 | INFO | load_data | Saved dataset to data/iris.csv
+2026-12-14 15:08:10,425 | INFO | eda | Stage started
+2026-12-14 15:08:10,474 | INFO | eda | Analysed 150 rows; saved summary and scatter plot to reports/
+2026-12-14 15:08:11,169 | INFO | preprocessing | Stage started
+2026-12-14 15:08:11,172 | INFO | preprocessing | Split data: 120 train rows, 30 test rows
+2026-12-14 15:08:11,915 | INFO | train | Stage started
+2026-12-14 15:08:11,991 | INFO | train | Trained on 120 rows; saved models/model.joblib
+2026-12-14 15:08:12,877 | INFO | evaluate | Stage started
+2026-12-14 15:08:12,987 | INFO | evaluate | Test accuracy: 0.900
+2026-12-14 15:08:13,344 | INFO | predict | Stage started
+2026-12-14 15:08:13,797 | INFO | predict | Predicted species: setosa
+2026-12-14 15:13:45,174 | INFO | evaluate | Stage started
+2026-12-14 15:13:45,304 | INFO | evaluate | accuracy: 0.900
+2026-12-14 15:13:45,304 | INFO | evaluate | balanced_accuracy: 0.900
+2026-12-14 15:13:45,304 | INFO | evaluate | precision_macro: 0.902
+2026-12-14 15:13:45,304 | INFO | evaluate | recall_macro: 0.900
+2026-12-14 15:13:45,304 | INFO | evaluate | f1_macro: 0.900
+2026-12-14 15:13:45,304 | INFO | evaluate | mcc: 0.851
+2026-12-14 15:13:45,304 | INFO | evaluate | roc_auc_ovr: 0.987
+2026-12-14 15:13:45,304 | INFO | evaluate | log_loss: 0.226

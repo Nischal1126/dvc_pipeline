@@ -1,0 +1,110 @@
+schema: '2.0'
+stages:
+  load_data:
+    cmd: python src/load_data.py
+    deps:
+    - path: src/load_data.py
+      hash: md5
+      md5: d68ac6f84ac203033c98856a2f8af450
+      size: 381
+    outs:
+    - path: data/iris.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+  eda:
+    cmd: python src/eda.py
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+    - path: src/eda.py
+      hash: md5
+      md5: b4d5adc7179a3ab86e97627cfe50ac4f
+      size: 676
+    outs:
+    - path: reports/scatter.png
+      hash: md5
+      md5: b731f35a2fec98c7b461b1b05db4c383
+      size: 28802
+    - path: reports/summary.csv
+      hash: md5
+      md5: 044d60e712b0ac2936147e36a4dfaa59
+      size: 417
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/iris.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 2cc67437449e778557e3f32c6cdfeca1
+      size: 555
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: 12633f6b7b7282fb932761e33b24d21d
+      size: 617
+    - path: data/train.csv
+      hash: md5
+      md5: 47fd89ce6c52daa555a94670836c67a2
+      size: 2237
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: 47fd89ce6c52daa555a94670836c67a2
+      size: 2237
+    - path: src/train.py
+      hash: md5
+      md5: b80ad026746baf043dc38f18b2487986
+      size: 600
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: e60ee0e9bad05bfd8dd7d3b616dbe1ca
+      size: 168065
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: 12633f6b7b7282fb932761e33b24d21d
+      size: 617
+    - path: models/model.joblib
+      hash: md5
+      md5: e60ee0e9bad05bfd8dd7d3b616dbe1ca
+      size: 168065
+    - path: src/evaluate.py
+      hash: md5
+      md5: 2b501df555694799d583c96919639b63
+      size: 1877
+    outs:
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: 54f9b02b14b4939f6cc445b0225e28c3
+      size: 12507
+    - path: reports/metrics.json
+      hash: md5
+      md5: 9eb8dc476fb58ad20e28786b022f0ce7
+      size: 247
+  predict:
+    cmd: python src/predict.py
+    deps:
+    - path: models/model.joblib
+      hash: md5
+      md5: e60ee0e9bad05bfd8dd7d3b616dbe1ca
+      size: 168065
+    - path: src/predict.py
+      hash: md5
+      md5: fc6a59f2912e575ce275b3e346c6caac
+      size: 569
+    outs:
+    - path: reports/prediction.txt
+      hash: md5
+      md5: 2b060eeb8414bdfecb7b014e8efee752
+      size: 7
